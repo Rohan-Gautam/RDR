@@ -1,0 +1,8 @@
+.history-rdr
+qa-temp
+.idea
+.env*
+RDR-WEBSITE-BUILD.md
+docs
+node_modules
+.next

@@ -1,0 +1,16 @@
+export const site = {
+  name: "RDR Technical Solutions",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://rohangautam.app",
+  primary: "Rahul Teotia",
+  area: "Serving Meerut, Delhi NCR and businesses across India",
+  phone: "+91 82799 08522",
+  tel: "tel:+918279908522",
+  whatsapp: "918279908522",
+  message: "Hi RDR, I'm interested in {service}. My business is ___.",
+  email: "rohangautam.bee@gmail.com" as string | null,
+  address: { display: "Office address", show: false },
+  socials: [] as { name: string; url: string }[],
+  showPricing: true,
+  freeAudit: false,
+  variant: 0,
+};
