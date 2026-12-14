@@ -1,0 +1,13 @@
+.history-rdr/
+.idea/
+node_modules/
+.next/
+.env*
+!.env.example
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+Thumbs.db
+qa-temp/
+RDR-WEBSITE-BUILD.md
