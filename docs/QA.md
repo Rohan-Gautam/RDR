@@ -23,3 +23,11 @@ The homepage now shows the estimator and the Work index hosts the optional 3D sc
 - Monograms overwhelmed the team biographies. Compact avatars keep the role and contact controls in view until approved portraits are available.
 - The paired-service discount was hard to evaluate. Compare the same two scopes bought separately or together, calculate savings on the lower fee and show exclusions before the WhatsApp link.
 - Desktop and mobile shots are from the local project builds. The Geoco detail shows a store product feature and the Maven detail shows the catalog. Full captures contained unloaded sections, so the published images use populated viewports.
+
+## Enquiry event definitions
+CTA, call and WhatsApp clicks measure intent only. form_submit records a validated attempt. enquiry_logged means the server logged the lead without confirmed provider acceptance. enquiry_email_accepted requires a successful provider response with an ID. enquiry_error is an unsuccessful or uncertain submission. None proves inbox delivery or a qualified conversation. Confirm inbox receipt separately before relying on the email channel.
+
+## Current release
+Use the standard Git checkout for status. Earlier design notes describe earlier builds. The current homepage uses a static Maven preview, portfolio and website packages. The estimator is optional. The single form lets visitors choose WhatsApp, phone or email. No budget is required.
+
+For the funnel, count form_start once per form, form_submit for validated attempts, enquiry_submitted for server-recorded requests, and enquiry_email_accepted only for the provider response. Use the random reference to deduplicate, never sum these counts. Match the reference in the restricted inbox or server logs to a private sales register. For direct WhatsApp conversations assign a fresh reference manually. Track date, source, package, stage and value. Mark qualified only after confirming a real need, decision maker and feasible budget. Mark won only on signed approval or payment. Report aggregate qualified and won counts by source, never send names, messages or contact details to analytics.

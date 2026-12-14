@@ -1,6 +1,6 @@
 import { Schema, meta } from "@/lib/seo";
 export const metadata = meta("/contact");
-import { choices } from "@/content/services";
+import { choices, services } from "@/content/services";
 import QuoteForm from "@/components/forms/QuoteForm";
 import { Actions } from "@/components/layout/Chrome";
 import { Proof, Quotes } from "@/components/sections/Sections";
@@ -18,6 +18,7 @@ export default async function Page({
       : undefined;
   const tier =
     service &&
+    services.some((row) => row[2] === service) &&
     site.showPricing &&
     ["Starter", "Expanded"].includes(query.tier || "")
       ? query.tier
@@ -32,8 +33,8 @@ export default async function Page({
           </small>
           <h1>What can we build for you?</h1>
           <p>
-            Share the basics. We’ll help you pick a scope and confirm the price
-            in writing.
+            Choose how we should reply. We’ll discuss pages, timing and cost
+            before you decide.
           </p>
           <p>
             {site.primary}

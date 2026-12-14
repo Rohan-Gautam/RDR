@@ -27,18 +27,20 @@ export default async function Case({
     <>
       <Schema path={"/work/" + slug} />
       <section className="dark intro">
-        <small>{p.type}</small>
+        <small>{p.credit}</small>
         <h1>{p.name}</h1>
-        <p>{p.result}</p>
+        <p>{p.problem}</p>
         <div className="credit">Our role · {p.role}</div>
-        <a
-          className="btn"
-          href={p.url}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Visit live site ↗
-        </a>
+        {p.live && (
+          <a
+            className="btn"
+            href={p.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visit live site ↗
+          </a>
+        )}
       </section>
       <section className="grid12 gallery">
         <div className="col-span-9">
@@ -64,14 +66,13 @@ export default async function Case({
       <Rows
         title="What we did"
         rows={[
-          "Problem",
-          "Solution",
-          "Result",
-          slug === "geoco" ? "Technology" : "Website features",
-        ].map((t, i) => [
-          t,
-          [p.problem, p.solution, p.result, p.tech.join(" · ")][i],
-        ])}
+          ["Contribution", p.solution],
+          ["Customer experience", p.result],
+          [
+            slug === "geoco" ? "Technology" : "Catalog features",
+            p.tech.join(" · "),
+          ],
+        ]}
       />
       <Quotes slug={slug} />
       <section className="dark">

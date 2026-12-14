@@ -6,8 +6,8 @@ export default function Page() {
       <Schema path="/privacy" />
       <h1>Privacy</h1>
       <p>
-        We use your name, phone, project preferences and any email or notes you
-        provide to respond to your enquiry.
+        We use your name, preferred contact details, project preferences and any
+        email or notes you provide to respond to your enquiry.
       </p>
       <p>
         Requests may be stored in hosting logs or delivered by email using

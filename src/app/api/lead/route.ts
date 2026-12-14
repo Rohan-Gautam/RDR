@@ -2,8 +2,11 @@ import { schema } from "@/lib/validators";
 import { site } from "@/content/site";
 const attempts = new Map<string, number[]>();
 export async function POST(req: Request) {
-  const reply = (status: number, sent = false) =>
-    Response.json({ sent }, { status });
+  const reference = crypto.randomUUID();
+  const reply = (
+    status: number,
+    state: "rejected" | "logged" | "accepted" = "rejected",
+  ) => Response.json({ state, reference }, { status });
   if (!req.headers.get("content-type")?.includes("application/json"))
     return reply(415);
   const raw = await req.text();
@@ -38,7 +41,8 @@ export async function POST(req: Request) {
         body: JSON.stringify({
           from,
           to,
-          subject: site.name + " enquiry — " + lead.data.service,
+          subject:
+            site.name + " " + reference + " enquiry — " + lead.data.service,
           ...(lead.data.email && { reply_to: lead.data.email }),
           text: Object.entries(lead.data)
             .filter(([, value]) => value)
@@ -47,8 +51,8 @@ export async function POST(req: Request) {
         }),
         signal: AbortSignal.timeout(7000),
       });
-      if (r.ok) return reply(200, true);
+      if (r.ok && (await r.json()).id) return reply(202, "accepted");
     } catch {}
-  console.info("Lead", lead.data);
-  return reply(200);
+  console.info("Lead", reference, lead.data);
+  return reply(200, "logged");
 }

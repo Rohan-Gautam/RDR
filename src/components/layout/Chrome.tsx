@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import Wordmark from "../brand/Wordmark";
 import { site } from "@/content/site";
 import { nav } from "@/content/copy";
@@ -15,6 +15,11 @@ export function Actions() {
 }
 export function Chrome() {
   const [open, toggle] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const navigation = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (open) navigation.current?.querySelector("a")?.focus();
+  }, [open]);
   useEffect(() => {
     const update = () => document.body.classList.toggle("past", scrollY > 200);
     update();
@@ -47,11 +52,19 @@ export function Chrome() {
       <span aria-hidden id="dot" />
       <header
         onKeyDown={(e) => {
-          if (e.key === "Escape") toggle(false);
+          if (e.key === "Escape" && open) {
+            toggle(false);
+            trigger.current?.focus();
+          }
         }}
       >
         <Wordmark />
-        <nav className={open ? "open" : ""}>
+        <nav
+          ref={navigation}
+          id="navigation"
+          onClick={() => toggle(false)}
+          className={open ? "open" : ""}
+        >
           {Object.entries(nav).map(([url, n]) => (
             <a key={url} href={url}>
               {n}
@@ -63,6 +76,8 @@ export function Chrome() {
         </a>
         <button
           className="menu"
+          ref={trigger}
+          aria-controls="navigation"
           aria-expanded={open}
           aria-label="Menu"
           onClick={() => toggle(!open)}

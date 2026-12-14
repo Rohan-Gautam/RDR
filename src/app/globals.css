@@ -1195,3 +1195,16 @@ body:has(.hero):not(.past) .bar {
 }
 
 @media (min-width:901px) {body:has(.gallery) .bar{right:12px;bottom:12px}}
+
+/* Keep the original palette and spacing for package examples. */
+.sample img {width:100%;height:auto;border-radius:4px}
+.sample figcaption{font-size:14px;margin-top:8px;color:#cbc8be}
+.rate details{padding:12px 0}
+.rate summary{font:inherit;letter-spacing:normal;text-decoration:underline;margin-bottom:8px}
+form select{width:100%;display:block;padding:12px;background:var(--bone);border:1px solid currentColor;border-radius:4px;margin-top:6px}
+form legend{font-size:24px}form label[hidden]{display:none}
+form:focus-within{scroll-margin-bottom:70px}
+body:has(form:focus-within) .bar{display:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 7px var(--bone)}
+@media(max-width:900px){header{flex-wrap:nowrap}.menu{flex-shrink:0}.links{gap:14px}}
+@media(max-width:370px){header .brand small{display:none}}

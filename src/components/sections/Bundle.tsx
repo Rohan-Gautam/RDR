@@ -8,7 +8,7 @@ export function Bundle() {
   const base = starters.Website[0],
     extra = starters[other][0];
   const total = base + extra,
-    saved = Math.round((Math.min(base, extra) * offer.discount) / 100);
+    saved = (Math.min(base, extra) * offer.discount) / 100;
   return (
     <aside className="bundle">
       <small>Starter bundle</small>

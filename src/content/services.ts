@@ -1,13 +1,13 @@
 export const services = [
   [
     "Business websites",
-    "A site that explains what you do in five seconds and makes it easy to contact you. Fast on phones, easy to find on Google.",
+    "Give customers a place to check your services and contact you.",
     "Website",
     "Service pages, enquiry forms and search basics",
   ],
   [
     "Online stores",
-    "From product catalog to checkout, with payments, orders, stock and an admin panel you can actually use.",
+    "Take orders on WhatsApp or add online payment and order tracking.",
     "Online store",
     "Razorpay checkout, order tracking and inventory",
   ],
@@ -35,29 +35,32 @@ export const choices = [...services.map((s) => s[2]), "Not sure"];
 export const starters: Record<string, [number, string]> = {
   Website: [
     4999,
-    "One mobile-friendly page with your services, phone and WhatsApp. You supply text and images.",
+    "One mobile-friendly page with your text, photos, phone and WhatsApp. Forms and extra pages cost more.",
   ],
   "Online store": [
     9999,
-    "A catalog of up to 10 products with WhatsApp orders. No online payment gateway.",
+    "Up to 10 products with WhatsApp orders. Checkout, stock and tracking cost extra.",
   ],
   "Software/dashboard": [
     14999,
-    "One read-only dashboard from a CSV file you provide. No accounts or live connections.",
+    "One read-only dashboard from your CSV. Login, editing and live data cost extra.",
   ],
   "Security check": [
     2499,
-    "A review of HTTPS and security headers for one site, with written findings. Fixes cost extra.",
+    "HTTPS and header report for one site. Fixes and retesting cost extra.",
   ],
   "AI automation": [
     7499,
-    "One email reply drafting workflow for a single enquiry type. You review each draft.",
+    "Draft replies for one enquiry type. You approve each draft. Integrations cost extra.",
   ],
 };
 export const exclusions =
-  "Development fees only. Domain, hosting, paid tools, transaction fees and applicable taxes are extra. We quote custom features separately.";
+  "Domain, hosting, paid tools, transaction fees and applicable taxes are extra.";
 export const rates: Record<string, [number, string]> = {
-  Website: [15000, "Up to five pages with a contact form and WhatsApp link."],
+  Website: [
+    15000,
+    "Up to five pages, a contact form and WhatsApp. Extra pages cost more.",
+  ],
   "Online store": [
     45000,
     "Up to 20 products, one payment gateway and order tracking.",
@@ -72,7 +75,7 @@ export const rates: Record<string, [number, string]> = {
   ],
   "AI automation": [
     20000,
-    "One FAQ assistant using your supplied answers on one website.",
+    "Alternative scope: one FAQ assistant using your supplied answers on one website. Email workflows quoted separately.",
   ],
 };
 export const inr = (amount: number) => "₹" + amount.toLocaleString("en-IN");

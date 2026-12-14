@@ -1,12 +1,12 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { services, starters, rates, inr, exclusions } from "@/content/services";
 import { wa } from "@/lib/whatsapp";
 import { track } from "@/lib/track";
 function syncLinks(choice: string) {
   document
     .querySelectorAll<HTMLAnchorElement>(
-      '.hero .btn[href^="https://wa.me/"], .bar a[href^="https://wa.me/"]',
+      '.hero a[href^="https://wa.me/"],.bar a[href^="https://wa.me/"]',
     )
     .forEach((a) => (a.href = wa(choice)));
 }
@@ -15,7 +15,15 @@ export default function Estimate() {
   const [full, expand] = useState(false);
   const [price, scope] = (full ? rates : starters)[service];
   const tier = full ? "Expanded" : "Starter";
+  const [selected, setSelected] = useState(false);
   const href = "/contact?" + new URLSearchParams({ service, tier });
+  useEffect(() => {
+    syncLinks(tier + " " + service);
+    if (selected)
+      document
+        .querySelectorAll<HTMLAnchorElement>("header .btn,.bar a:last-child")
+        .forEach((a) => (a.href = href + "#quote"));
+  }, [tier, service, selected, href]);
   return (
     <div id="estimate" className="estimate col-span-5">
       <div className="ticket dark">
@@ -28,8 +36,9 @@ export default function Estimate() {
           <select
             value={service}
             onChange={(e) => {
+              setSelected(true);
               choose(e.target.value);
-              syncLinks("Starter " + e.target.value);
+
               expand(false);
               track("estimate_service", { service: e.target.value });
             }}
@@ -47,8 +56,9 @@ export default function Estimate() {
               key={t}
               aria-pressed={tier === t}
               onClick={() => {
+                setSelected(true);
                 expand(!!i);
-                syncLinks(t + " " + service);
+
                 track("estimate_scope", { service, tier: t });
               }}
             >

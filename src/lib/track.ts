@@ -22,6 +22,13 @@ export function Tracking() {
     function click(e: MouseEvent) {
       const a = (e.target as Element)?.closest("a");
       if (!a) return;
+      if (
+        a.protocol !== "tel:" &&
+        a.hostname !== "wa.me" &&
+        a.pathname !== "/contact" &&
+        !a.classList.contains("btn")
+      )
+        return;
       const event =
         a.protocol === "tel:"
           ? "call_click"

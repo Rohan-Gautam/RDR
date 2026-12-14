@@ -32,7 +32,7 @@ export function Proof() {
             alt=""
           />
           <span>
-            {p.name} ↗ <small>{p.type}</small>
+            {p.name} ↗ <small>{p.credit}</small>
           </span>
         </a>
       ))}
@@ -75,6 +75,35 @@ export function Rows({
                         {[starters[s], rates[s]].map(
                           ([price, scope], index) => (
                             <div key={price}>
+                              {(s === "Website" || s === "Online store") && (
+                                <figure className="sample">
+                                  <Image
+                                    unoptimized
+                                    width={960}
+                                    height={600}
+                                    src={
+                                      s === "Website"
+                                        ? index
+                                          ? "/work/maven/detail.webp"
+                                          : "/work/maven/cover.webp"
+                                        : index
+                                          ? "/work/geoco/cover.webp"
+                                          : "/work/geoco/detail.webp"
+                                    }
+                                    alt=""
+                                  />
+                                  <figcaption>
+                                    Example ·{" "}
+                                    {s === "Website"
+                                      ? index
+                                        ? "Product directory"
+                                        : "Landing page"
+                                      : index
+                                        ? "Storefront"
+                                        : "Product feature"}
+                                  </figcaption>
+                                </figure>
+                              )}
                               <strong>
                                 {index ? "Expanded" : "Starter"} · from{" "}
                                 {inr(price)}
@@ -91,12 +120,16 @@ export function Rows({
                                   "#quote"
                                 }
                               >
-                                Quote this package ↗
+                                Quote {index ? "expanded" : "starter"} ↗
                               </a>
                             </div>
                           ),
                         )}
-                        <div className="fees">{exclusions}</div>
+                        <details className="fees">
+                          <summary>Extra costs & terms</summary>
+                          {exclusions} Confirm revisions and support in your
+                          quote.
+                        </details>
                       </div>
                     ) : (
                       <div>{more}</div>
@@ -134,7 +167,7 @@ export function Work() {
   return (
     <section id="work">
       <small>
-        <i /> 01 / Client projects
+        <i /> 01 / Selected work
       </small>
       <h2>See what we’ve built.</h2>
       {projects.map((p) => (
@@ -145,7 +178,7 @@ export function Work() {
               <h3>{p.name}</h3>
               <p>{p.problem}</p>
               <p>{p.result}</p>
-              <div className="credit">Our role · {p.role}</div>
+              <div className="credit">{p.role}</div>
               <a className="btn" href={"/work/" + p.slug}>
                 Read case study ↗
               </a>
@@ -154,14 +187,16 @@ export function Work() {
                   Discuss a similar project ↗
                 </a>
               </div>
-              <a
-                className="chat"
-                target="_blank"
-                rel="noopener noreferrer"
-                href={p.url}
-              >
-                Visit live site ↗
-              </a>
+              {p.live && (
+                <a
+                  className="chat"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href={p.url}
+                >
+                  Visit live site ↗
+                </a>
+              )}
             </div>
             <a
               className="col-span-8 block"

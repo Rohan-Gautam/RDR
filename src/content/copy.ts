@@ -48,32 +48,35 @@ export const faq = [
   [
     "How much does a website cost?",
     site.showPricing
-      ? `A one-page site starts at ${inr(starters.Website[0])}. Business websites start at ${inr(rates.Website[0])} for up to five pages. Online stores start at ${inr(rates["Online store"][0])}. We confirm the scope and price before work begins.`
-      : "It depends on pages and features. Tell us what you need and we’ll quote a fixed price.",
+      ? `One page starts at ${inr(starters.Website[0])}. Up to five pages with a form start at ${inr(rates.Website[0])}.`
+      : "Ask for a quote based on your pages and features.",
   ],
   [
-    "How long does it take?",
-    "A catalog and a store with payments need different timelines. Share your launch date so we can plan around it.",
+    "What costs extra?",
+    "Domain, hosting, subscriptions, transaction fees and applicable taxes are separate. We quote custom work and maintenance separately.",
   ],
   [
-    "Who owns the website after launch?",
-    "We discuss code ownership and account access with you before work starts.",
+    "Who supplies the content?",
+    "You provide text, photos and branding. Ask for writing or sourcing in the quote if needed.",
   ],
   [
-    "Can you help with hosting, domain and email?",
-    "Yes. Tell us which accounts you already have.",
+    "How do payments and revisions work?",
+    "Agree payment milestones and included revisions in writing before booking. Extra rounds cost more.",
   ],
   [
-    "Can you update an existing site?",
-    "Yes. Send the link and tell us where customers get stuck.",
+    "Who owns the site and handles launch?",
+    "Confirm code ownership, account access, hosting and launch responsibilities before signing.",
   ],
   [
-    "What if I don’t know what I need?",
-    "Choose Not sure and describe one problem you want to solve.",
+    "Can you improve an existing site?",
+    "Yes. Send its link and tell us where customers get stuck.",
   ],
   [
-    "Do you offer maintenance?",
-    "Yes. Ask us to include ongoing changes and support in your quote.",
+    "What happens after I enquire?",
+    `${site.primary} discusses scope, timing and cost with you before you decide.`,
   ],
-  ["Do you work outside Meerut and Delhi NCR?", site.area + "."],
+  [
+    "What about support?",
+    "Confirm the support period and included fixes in your quote. Ongoing updates cost extra.",
+  ],
 ];

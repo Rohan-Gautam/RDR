@@ -70,6 +70,20 @@ import { Skeleton } from 'boneyard'
 - [Santana, Dallas & Morwitz, 2020](https://business.columbia.edu/faculty/research/consumer-reactions-drip-pricing) observed dissatisfaction when prices rose through later disclosures. Give a usable starter scope, visible exclusions and a comparable expanded package before asking for details.
 - Treat these applications as hypotheses. Compare qualified enquiries per unique visit with the previous design over comparable traffic sources. Separate clicks, logged forms, email acceptance and actual conversations. Never send prospect details to analytics.
 
+### 7. Website buying journey audit
+
+Independent evidence and limits
+
+- [Seckler et al.](https://research.google/pubs/designing-usable-web-forms-empirical-evaluation-of-web-form-improvement-guidelines/) tested a group of changes with 65 participants. Reduce required inputs and avoid repeated entry. The experiment did not measure RDR sales.
+- [Drip pricing experiments](https://business.columbia.edu/faculty/research/consumer-reactions-drip-pricing) found dissatisfaction with later charges. Show exclusions beside estimates. [FTC review](https://www.ftc.gov/reports/bringing-dark-patterns-light) documents manipulative design risks. Avoid urgency tricks and hidden costs. This is not Indian legal guidance.
+
+Agency examples, observed page content only
+
+- [Designjoy](https://www.designjoy.co/) separates booking from pricing and presents work examples. Use a clear contact path alongside proof.
+- [ManyPixels](https://www.manypixels.co/pricing) separates plan choice from a call. Compare by deliverables but avoid copying subscription terms.
+- [WebFX](https://www.webfx.com/web-design/pricing/) ties scope to page count and custom quotes. Ignore promotional ROI claims.
+- These are marketing pages with no verified conversion data. Remote mobile rendering was unavailable. Validate spacing and mobile usability on our own builds.
+
 ## Source notes
 
 These transcripts and on-screen descriptions were supplied with the project. Counts, version labels, popularity estimates and licensing claims are preserved as clip text. Check current documentation before relying on them.

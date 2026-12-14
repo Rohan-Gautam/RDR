@@ -1,10 +1,8 @@
 "use client";
-import { useState, useEffect } from "react";
-import { useForm, useWatch } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { schema, budgets, timelines, type Lead } from "@/lib/validators";
-import { track, selectService } from "@/lib/track";
+import { useRef, useState, useEffect } from "react";
 import { choices, starters, rates, inr, exclusions } from "@/content/services";
+import { site } from "@/content/site";
+import { track, selectService } from "@/lib/track";
 import { wa } from "@/lib/whatsapp";
 export default function QuoteForm({
   initial,
@@ -13,207 +11,178 @@ export default function QuoteForm({
   initial?: string;
   tier?: string;
 }) {
-  const service = initial && choices.includes(initial) ? initial : undefined;
-  const [step, go] = useState(service ? 2 : 1),
-    [status, set] = useState("");
-  const {
-    register,
-    setValue,
-    control,
-    handleSubmit,
-    formState: { isSubmitting, errors },
-  } = useForm<Lead>({
-    resolver: zodResolver(schema),
-    defaultValues: {
-      service,
-      tier: tier === "Expanded" || tier === "Starter" ? tier : undefined,
-      budget: "Flexible",
-      timeline: "Flexible",
-      website: "",
-      email: "",
-      note: "",
-    },
-  });
-  const values = useWatch({ control });
-  const selection = values.tier
-    ? values.tier + " " + values.service
-    : values.service;
-  const pack =
-    values.tier && values.service
-      ? (values.tier === "Expanded" ? rates : starters)[values.service]
-      : undefined;
+  const [service, pick] = useState(initial || "Website"),
+    [method, setMethod] = useState("WhatsApp"),
+    [state, set] = useState("idle");
+  const started = useRef(false);
+  const plan = service === initial ? tier : undefined,
+    pack = plan && (plan === "Starter" ? starters : rates)[service];
+  const choice = [plan, service].filter(Boolean).join(" ");
   useEffect(() => {
-    track("form_step_view", { step: String(step) });
-  }, [step]);
-  useEffect(() => {
-    if (selection) selectService(selection);
-  }, [selection]);
-  function group(
-    label: string,
-    key: "service" | "budget" | "timeline",
-    list: string[],
-  ) {
-    return (
-      <fieldset>
-        <legend>{label}</legend>
-        <div className="links">
-          {list.map((x) => (
-            <button
-              key={x}
-              type="button"
-              className="outlineBtn"
-              aria-pressed={values[key] === x}
-              onClick={() => {
-                if (key === "service" && x !== values.service)
-                  setValue("tier", undefined);
-                setValue(key, x);
-              }}
-            >
-              {x}
-            </button>
-          ))}
-        </div>
-      </fieldset>
-    );
-  }
-  async function send(data: Lead) {
+    selectService(choice);
+    document.querySelector("header .btn")?.setAttribute("href", "#quote");
+  }, [choice]);
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const fields = new FormData(e.currentTarget);
+    fields.set(method === "Email" ? "phone" : "email", "");
+    const body = { ...Object.fromEntries(fields), service, tier: plan, method };
+    const props = { service, tier: plan || "custom", method };
+    set("busy");
+    track("form_submit", props);
     try {
       const r = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(12000),
       });
-      if (!r.ok) throw Error();
-      const { sent } = await r.json();
-      track("form_submit", {
-        service: data.service,
-        delivery: sent ? "accepted" : "logged",
-      });
-      set(
-        sent
-          ? "Thanks, your request has been sent."
-          : "Thanks, your request was logged. Continue on WhatsApp to reach us directly.",
+      const { state: result, reference } = await r.json();
+      if (!r.ok || !["logged", "accepted"].includes(result)) throw Error();
+      set(result);
+      track("enquiry_submitted", { ...props, reference });
+      track(
+        result === "accepted" ? "enquiry_email_accepted" : "enquiry_logged",
+        { ...props, reference },
       );
-      go(4);
     } catch {
-      set("Could not send. Try again or continue on WhatsApp.");
+      set("error");
+      track("enquiry_error", props);
     }
   }
+  const done = state === "logged" || state === "accepted";
   return (
-    <form id="quote" onSubmit={handleSubmit(send)} noValidate>
-      {step < 4 && <small>Quote request / {step} of 3</small>}
-      {step < 4 && (
-        <progress max={3} value={step} aria-label="Quote progress" />
-      )}
-      {step > 1 && step < 4 && (
-        <div className="summary">
-          {selection}
+    <form
+      id="quote"
+      aria-label="Request a quote"
+      onSubmit={submit}
+      onInput={() => {
+        if (!started.current) {
+          started.current = true;
+          track("form_start", { service });
+        }
+      }}
+    >
+      {!done && (
+        <fieldset disabled={state === "busy"}>
+          <legend>Request a quote</legend>
+          <label>
+            What do you need?
+            <select value={service} onChange={(e) => pick(e.target.value)}>
+              {choices.map((x) => (
+                <option key={x}>{x}</option>
+              ))}
+            </select>
+          </label>
           {pack && (
-            <>
-              {" "}
-              · From {inr(pack[0])}
-              <div>{pack[1]}</div>
-              <div>{exclusions}</div>
-            </>
+            <p className="terms">
+              {plan} · From {inr(pack[0])}. {pack[1]} {exclusions}
+            </p>
+          )}
+          <label>
+            Your name
+            <input
+              name="name"
+              autoComplete="name"
+              maxLength={80}
+              required
+              pattern={".*\\S.*"}
+            />
+          </label>
+          <label>
+            How should we reply?
+            <select value={method} onChange={(e) => setMethod(e.target.value)}>
+              <option>WhatsApp</option>
+              <option>Call</option>
+              <option>Email</option>
+            </select>
+          </label>
+          <label hidden={method === "Email"}>
+            Indian mobile number
+            <input
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              maxLength={24}
+              required={method !== "Email"}
+              pattern={
+                method === "Email"
+                  ? undefined
+                  : "(\\+91[ \\-]?)?[6-9]([ \\-]?[0-9]){9}"
+              }
+              title="10-digit Indian mobile number, optionally starting with +91"
+            />
+          </label>
+          <label hidden={method !== "Email"}>
+            Email address
+            <input
+              name="email"
+              type={method === "Email" ? "email" : "text"}
+              autoComplete="email"
+              required={method === "Email"}
+              maxLength={180}
+            />
+          </label>
+          <label>
+            Project or current website (optional)
+            <textarea rows={2} name="note" maxLength={1200} />
+          </label>
+          <input type="hidden" name="website" defaultValue="" />
+          <p className="terms">
+            We use these details to respond to your request.{" "}
+            <a
+              className="chat"
+              href="/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Privacy ↗
+            </a>
+          </p>
+          <button className="btn">
+            {state === "busy" ? "Submitting…" : "Request my quote ↗"}
+          </button>
+        </fieldset>
+      )}
+      <div role="status">
+        {state === "logged" && (
+          <p>
+            Request recorded in our server log. Email delivery is unconfirmed.
+            Please message us directly below.
+          </p>
+        )}
+        {state === "accepted" && (
+          <p>
+            Our email provider accepted your request for sending. Inbox delivery
+            is unconfirmed.
+          </p>
+        )}
+        {state === "error" && (
+          <p>
+            We couldn’t confirm submission. Your details are still here. Retry
+            or contact us directly.
+          </p>
+        )}
+      </div>
+      {(done || state === "error") && (
+        <div className="links">
+          <a className="btn" href={wa(choice)}>
+            Continue on WhatsApp ↗
+          </a>
+          {site.email && (
+            <a
+              href={
+                "mailto:" +
+                site.email +
+                "?subject=" +
+                encodeURIComponent(choice)
+              }
+            >
+              Email us ↗
+            </a>
           )}
         </div>
       )}
-      {step === 1 && group("What do you need?", "service", choices)}
-      {step === 2 && (
-        <>
-          {group("Budget (optional)", "budget", budgets)}
-          {group("Timeline (optional)", "timeline", timelines)}
-        </>
-      )}
-      {step === 3 && (
-        <>
-          <h3>How can we reach you?</h3>
-          <label>
-            Name
-            <input
-              aria-invalid={!!errors.name}
-              autoComplete="name"
-              {...register("name")}
-            />
-          </label>
-          <label>
-            Indian mobile number
-            <input
-              aria-invalid={!!errors.phone}
-              type="tel"
-              autoComplete="tel"
-              {...register("phone")}
-            />
-          </label>
-          <label>
-            Email (optional)
-            <input
-              aria-invalid={!!errors.email}
-              type="email"
-              autoComplete="email"
-              {...register("email")}
-            />
-          </label>
-          <label>
-            About your business (optional)
-            <textarea {...register("note")} />
-          </label>
-          <p>
-            We use your details to discuss this request.{" "}
-            <a className="underline" href="/privacy">
-              Privacy
-            </a>
-          </p>
-        </>
-      )}
-      <input hidden tabIndex={-1} autoComplete="off" {...register("website")} />
-      <div aria-live="polite">
-        {Object.keys(errors).length > 0 && (
-          <p>
-            {errors.name && "Enter at least two characters for your name. "}
-            {errors.phone && "Enter a 10-digit Indian mobile number. "}
-            {errors.email && "Check your email address or leave it blank. "}
-            {errors.note && "Keep the note under 1,201 characters."}
-          </p>
-        )}
-        {status && <p>{status}</p>}
-      </div>
-      <div className="links">
-        {step > 1 && step < 4 && (
-          <button
-            type="button"
-            disabled={isSubmitting}
-            onClick={() => {
-              set("");
-              go(step - 1);
-            }}
-          >
-            ← Back
-          </button>
-        )}
-        {step < 3 ? (
-          <button
-            type="button"
-            key="next"
-            className="btn"
-            disabled={
-              step === 1 ? !values.service : !values.budget || !values.timeline
-            }
-            onClick={() => go(step + 1)}
-          >
-            Continue →
-          </button>
-        ) : step === 3 ? (
-          <button key="send" className="btn" disabled={isSubmitting}>
-            {isSubmitting ? "Sending…" : "Request my quote ↗"}
-          </button>
-        ) : null}
-        {status && (
-          <a className="btn" href={wa(selection)}>
-            Continue on WhatsApp ↗
-          </a>
-        )}
-      </div>
     </form>
   );
 }
