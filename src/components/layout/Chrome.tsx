@@ -31,8 +31,15 @@ export function Chrome() {
     const q = matchMedia(
       "(min-width:901px) and (pointer:fine) and (prefers-reduced-motion:no-preference)",
     );
+    function deactivateCursor() {
+      document.documentElement.classList.remove("custom-cursor-active");
+      if (dot) dot.style.transform = "scale(0)";
+    }
     function move(e: PointerEvent) {
-      if (!dot || !q.matches || e.pointerType !== "mouse") return;
+      if (!dot || !q.matches || e.pointerType !== "mouse") {
+        deactivateCursor();
+        return;
+      }
       const link = (e.target as Element).closest("a,button,summary");
       dot.textContent = link?.closest(".showcase") ? "View" : "";
       dot.style.transform =
@@ -43,9 +50,19 @@ export function Chrome() {
         "px) translate(-50%,-50%) scale(" +
         (dot.textContent ? 1 : link ? 0.38 : 0.13) +
         ")";
+      document.documentElement.classList.add("custom-cursor-active");
     }
     document.addEventListener("pointermove", move);
-    return () => document.removeEventListener("pointermove", move);
+    document.documentElement.addEventListener("pointerleave", deactivateCursor);
+    window.addEventListener("blur", deactivateCursor);
+    q.addEventListener("change", deactivateCursor);
+    return () => {
+      document.removeEventListener("pointermove", move);
+      document.documentElement.removeEventListener("pointerleave", deactivateCursor);
+      window.removeEventListener("blur", deactivateCursor);
+      q.removeEventListener("change", deactivateCursor);
+      deactivateCursor();
+    };
   }, []);
   return (
     <>

@@ -524,6 +524,10 @@ button:disabled {
   width: max-content;
 }
 @media (min-width: 901px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.custom-cursor-active,
+  html.custom-cursor-active * {
+    cursor: none !important;
+  }
   #dot {
     display: grid;
     place-items: center;
