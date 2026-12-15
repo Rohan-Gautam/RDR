@@ -23,7 +23,7 @@
 }
 :root {
   --ink: #0e0e0c;
-  --bone: #e9e4d8;
+  --bone: #fdf4dc;
   --signal: #ff5b1f;
   --stone: #8c8a82;
   --line: #0e0e0c33;
@@ -40,7 +40,7 @@ body:after {
   pointer-events: none;
   opacity: 0.04;
   z-index: 30;
-  background: url(/grain.svg);
+  background: url(/public/grain.svg);
 }
 .dark,
 header {
@@ -283,7 +283,7 @@ i {
   position: relative;
   aspect-ratio: 0.91;
   border: 1px solid #ffffff26;
-  background: url(/grid.svg) center;
+  background: url(/public/grid.svg) center;
   perspective: 1200px;
 }
 .poster > small {
