@@ -3,139 +3,303 @@ body:has(.picker[open]) {
   overflow: hidden;
   overscroll-behavior: none;
 }
+
 .picker {
   position: fixed;
   inset: 0;
   margin: auto;
-  padding: 26px 16px 12px;
+  box-sizing: border-box;
+  padding: 12px;
   border: 0;
-  width: min(100%, 680px);
+  width: min(100%, 820px);
   max-width: 100%;
-  max-height: calc(
-    100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)
-  );
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
   overflow: auto;
   overscroll-behavior: contain;
   background: transparent;
-  color: var(--ink);
-  font-size: 18px;
+  color: var(--bone);
+  font: inherit;
   line-height: 1.3;
 }
+
 .picker::backdrop {
-  background: rgb(0 0 0 / 68%);
+  background: rgb(0 0 0 / 72%);
+  backdrop-filter: blur(6px);
 }
+
 .pickerPanel {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 30px;
+  padding: 34px clamp(18px, 4vw, 44px) 18px;
   background:
-    radial-gradient(ellipse 125% 68% at 109% -12%, var(--signal) 22%, transparent 78%),
-    radial-gradient(ellipse 130% 72% at -35% 36%, var(--signal) 12%, transparent 74%),
-    linear-gradient(155deg, #933514, var(--ink) 70%);
-  border-radius: 32px;
-  padding: clamp(24px, 4vw, 42px) clamp(12px, 4vw, 42px) 10px;
+    radial-gradient(ellipse at 0% 0%, #a33e1f 0%, transparent 52%),
+    radial-gradient(ellipse at 100% 100%, #81361f 0%, transparent 50%),
+    linear-gradient(145deg, #272521 0%, var(--ink) 53%, #22201d 100%);
+  /* The scrolling dialog clips outer shadows into a visible rectangle. */
+  box-shadow: none;
 }
+
+.pickerWave {
+  position: absolute;
+  width: 46%;
+  height: auto;
+  color: #ffb38d;
+  pointer-events: none;
+  z-index: -1;
+}
+.pickerWaveTop { top: 0; left: 0; }
+.pickerWaveBottom { bottom: 0; right: 0; transform: rotate(180deg); }
+
+.picker .pickerHeading {
+  margin: 0 38px 26px;
+  color: var(--bone);
+  font: inherit;
+  font-size: clamp(23px, 3.7vw, 35px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  text-align: center;
+  text-wrap: balance;
+}
+.picker .pickerHeading:focus { outline: none; box-shadow: none; }
+
 .pickerPeople {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(10px, 3vw, 28px);
+  gap: clamp(12px, 2.5vw, 24px);
 }
-.pickerPerson,
-.pickerQuote,
-.pickerClose {
-  background: var(--ink);
-  color: var(--signal);
-}
+
 .pickerPerson {
-  display: flex;
-  flex-direction: column;
-  text-align: center;
-  border-radius: 24px;
-  overflow: hidden;
+  --picker-call-width: 92px;
+  --picker-action-gap: 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--picker-call-width);
+  grid-template-rows: 1fr 48px;
+  gap: 12px var(--picker-action-gap);
+  min-width: 0;
 }
+
 .picker :is(a, button) {
+  box-sizing: border-box;
+  min-height: 48px;
+  font: inherit;
+  text-decoration: none;
+}
+
+/* One WhatsApp link covers the contact card and its orange action pill.
+   The separate Call link occupies the second action column. */
+.picker .personChat {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-row: 1 / 3;
+  grid-template-columns: minmax(0, 1fr) var(--picker-call-width);
+  grid-template-rows: 1fr 48px;
+  gap: 12px var(--picker-action-gap);
+  min-width: 0;
+  color: inherit;
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+.picker .personChat > :is(.pickerPersonInfo, .pickerChatAction) {
+  pointer-events: auto;
+}
+
+.pickerPersonInfo {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 110px;
+  padding: 16px 13px;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 20px;
+  background: linear-gradient(125deg, #ffffff19, #ffffff0c);
+  box-shadow: inset 0 1px 0 #ffffff10, 0 5px 16px #0002;
+}
+
+.pickerAvatar {
+  display: grid;
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #ffd1b96b;
+  background: linear-gradient(145deg, #ffc6a4, #e89068);
+  color: #3d2116;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.pickerPersonText {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+.pickerPersonText strong {
+  color: var(--bone);
+  font-size: clamp(17px, 2.2vw, 22px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+.pickerRole { color: #e0d0c6; font-size: 13px; }
+.pickerPhone { color: var(--bone); font-size: 14px; font-variant-numeric: tabular-nums; }
+
+.pickerChatAction,
+.picker .personCall {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  font-size: inherit;
+  gap: 7px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
 }
-.picker .personChat {
-  flex: 1;
-  flex-direction: column;
-  gap: 8px;
-  padding: 28px 8px 16px;
-}
-.personChat strong {
-  font-size: clamp(24px, 4vw, 34px);
-  letter-spacing: -0.04em;
-  line-height: 1.1;
-}
-.personChat b {
-  margin-top: 10px;
-}
-.picker .personCall {
-  border-top: 1px solid currentColor;
-  font-weight: 600;
-}
-.picker .pickerQuote {
+.pickerChatAction {
+  grid-column: 1;
   background: var(--signal);
   color: var(--ink);
-  border-radius: 100px;
-  margin-top: 20px;
-  padding: 12px 20px;
-  font-size: clamp(20px, 3vw, 24px);
-  font-weight: 700;
-  min-height: 66px;
+  border: 1px solid #ffad8370;
+  box-shadow: 0 4px 15px #ff5b1f22;
 }
-.pickerCancel {
+.picker .personCall {
+  position: relative;
+  grid-column: 2;
+  grid-row: 2;
   color: var(--bone);
-  font-weight: 700;
-  width: 100%;
-  margin-top: 4px;
+  border: 1px solid rgb(255 255 255 / 27%);
+  background: #ffffff14;
 }
+.pickerChatAction svg,
+.picker .personCall svg { width: 19px; height: 19px; flex-shrink: 0; }
+
+.picker .pickerQuote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 64px;
+  margin-top: 22px;
+  padding: 12px 18px;
+  border: 1px solid #ffb88b;
+  border-radius: 999px;
+  background: linear-gradient(110deg, #ffad70, var(--signal) 62%);
+  color: var(--ink);
+  font-size: clamp(18px, 2.7vw, 23px);
+  font-weight: 800;
+  box-shadow: 0 6px 24px #ff5b1f45, inset 0 1px 0 #ffffff50;
+}
+.pickerQuote span { font-size: 1.15em; }
+
+.picker .pickerCancel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  margin: 4px auto 0;
+  padding: 0 22px;
+  color: #e0d0c6;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 999px;
+}
+
 .picker .pickerClose {
   position: absolute;
-  top: -21px;
-  right: -7px;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid #ffffff35;
   border-radius: 50%;
-  width: 52px;
-  height: 52px;
-  font-size: 38px;
+  background: #ffffff15;
+  color: var(--bone);
+  font-size: 31px;
   line-height: 1;
 }
+
 .picker :is(a, button):focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: -5px;
+  outline: 3px solid var(--bone);
+  outline-offset: 3px;
   box-shadow: none;
 }
-.picker :is(a, button):hover {
-  text-decoration: underline;
+.picker .personChat:focus-visible { outline: none; }
+.picker .personChat:focus-visible :is(.pickerPersonInfo, .pickerChatAction) {
+  outline: 3px solid var(--bone);
+  outline-offset: 2px;
 }
-.picker .pickerClose:hover {
-  text-decoration: none;
+.picker :is(a, button):hover { text-decoration: none; }
+.picker .personChat:hover .pickerPersonInfo { background: #ffffff20; border-color: #ffc6a470; }
+.picker .personChat:hover .pickerChatAction,
+.picker .pickerQuote:hover { filter: brightness(1.1); }
+.picker :is(.personCall, .pickerClose):hover { background: #ffffff29; }
+.picker .pickerCancel:hover { color: var(--bone); text-decoration: underline; }
+
+/* Same cursor controller and dimensions as the global #dot. A separate
+   presentation node is necessary because native dialogs sit in the top layer. */
+.pickerCursor { display: none; }
+@media (min-width: 901px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.custom-cursor-active body .picker[open] { cursor: auto !important; }
+  html.custom-cursor-active body .picker[open] .pickerPanel,
+  html.custom-cursor-active body .picker[open] .pickerPanel * {
+    cursor: none !important;
+  }
+  html.custom-cursor-active body .picker[open] > .pickerCursor {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    pointer-events: none;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    background: var(--signal);
+    color: var(--ink);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    transform: scale(0);
+    font-size: 14px;
+    /* Keep the orange cursor visible over the orange contact buttons. */
+    box-shadow: 0 0 0 2px var(--ink);
+  }
 }
-@media (max-width: 465px) {
-  .pickerPeople {
-    grid-template-columns: 1fr;
-  }
-  .picker .personChat {
-    gap: 4px;
-    padding: 13px 8px 10px;
-  }
-  .personChat b {
-    margin: 2px 0 0;
-  }
-  .picker .pickerQuote {
-    margin-top: 10px;
-  }
+.picker::backdrop { cursor: auto !important; }
+
+@media (max-width: 640px) {
+  .picker { padding: 8px; }
+  .pickerPanel { border-radius: 24px; padding: 30px 16px 10px; }
+  .picker .pickerHeading { margin: 8px 48px 19px; font-size: clamp(19px, 5.5vw, 25px); }
+  .pickerPeople { grid-template-columns: 1fr; gap: 15px; }
+  .pickerPersonInfo { min-height: 84px; padding: 12px; }
+  .pickerPerson, .picker .personChat { gap: 8px var(--picker-action-gap); }
+  .picker .pickerQuote { margin-top: 16px; min-height: 60px; }
+  .pickerWave { width: 67%; }
 }
+
+@media (max-width: 340px) {
+  .pickerPanel { padding-inline: 12px; }
+  .pickerAvatar { width: 46px; height: 46px; flex-basis: 46px; }
+  .pickerPersonInfo { gap: 10px; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .picker[open] .pickerPanel {
-    animation: pickerIn 0.16s ease-out;
-  }
+  .picker[open] .pickerPanel { animation: pickerIn 0.18s ease-out; }
   @keyframes pickerIn {
-    from {
-      opacity: 0;
-      transform: scale(0.97);
-    }
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
   }
 }

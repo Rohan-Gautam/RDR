@@ -37,33 +37,86 @@ export function Chrome() {
     const q = matchMedia(
       "(min-width:901px) and (pointer:fine) and (prefers-reduced-motion:no-preference)",
     );
+    let activeCursor: HTMLElement | null = null;
+    let lastMouse: { x: number; y: number } | null = null;
+
     function deactivateCursor() {
       document.documentElement.classList.remove("custom-cursor-active");
+      if (activeCursor) activeCursor.style.transform = "scale(0)";
       if (dot) dot.style.transform = "scale(0)";
+      activeCursor = null;
+      lastMouse = null;
     }
-    function move(e: PointerEvent) {
-      if (!dot || !q.matches || e.pointerType !== "mouse") {
+
+    function paint(target: Element | null, x: number, y: number) {
+      if (!dot || !q.matches || !target) {
         deactivateCursor();
         return;
       }
-      const link = (e.target as Element).closest("a,button,summary");
-      dot.textContent = link?.closest(".showcase") ? "View" : "";
-      dot.style.transform =
+
+      // A native modal is in the top layer. Render the same cursor there
+      // without moving a React-owned DOM node between components.
+      const modal = document.querySelector<HTMLDialogElement>(".picker[open]");
+      let cursor = dot;
+      if (modal) {
+        const panel = target.closest(".pickerPanel");
+        const modalCursor = modal.querySelector<HTMLElement>(".pickerCursor");
+        if (!panel || !modal.contains(panel) || !modalCursor) {
+          deactivateCursor();
+          return;
+        }
+        cursor = modalCursor;
+      } else if (document.querySelector("dialog[open]")) {
+        // Other native dialogs retain their existing native cursor behavior.
+        deactivateCursor();
+        return;
+      }
+
+      if (activeCursor && activeCursor !== cursor) {
+        activeCursor.style.transform = "scale(0)";
+      }
+      activeCursor = cursor;
+      const link = target.closest("a,button,summary");
+      cursor.textContent = link?.closest(".showcase") ? "View" : "";
+      cursor.style.transform =
         "translate(" +
-        e.clientX +
+        x +
         "px," +
-        e.clientY +
+        y +
         "px) translate(-50%,-50%) scale(" +
-        (dot.textContent ? 1 : link ? 0.38 : 0.13) +
+        (cursor.textContent ? 1 : link ? 0.38 : 0.13) +
         ")";
       document.documentElement.classList.add("custom-cursor-active");
     }
-    document.addEventListener("pointermove", move);
+    function move(e: PointerEvent) {
+      if (e.pointerType !== "mouse" || !(e.target instanceof Element)) {
+        deactivateCursor();
+        return;
+      }
+      lastMouse = { x: e.clientX, y: e.clientY };
+      paint(e.target, lastMouse.x, lastMouse.y);
+    }
+
+    function refresh() {
+      if (!lastMouse) return;
+      const { x, y } = lastMouse;
+      paint(document.elementFromPoint(x, y), x, y);
+    }
+
+    document.addEventListener("pointermove", move, { passive: true });
+    document.addEventListener("pointercancel", deactivateCursor);
+    document.addEventListener("scroll", refresh, { capture: true, passive: true });
+    document.addEventListener("visibilitychange", deactivateCursor);
+    document.addEventListener("rdr:cursor-reset", deactivateCursor);
     document.documentElement.addEventListener("pointerleave", deactivateCursor);
     window.addEventListener("blur", deactivateCursor);
     q.addEventListener("change", deactivateCursor);
     return () => {
       document.removeEventListener("pointermove", move);
+      document.removeEventListener("pointercancel", deactivateCursor);
+      document.removeEventListener("scroll", refresh, true);
+      document.removeEventListener("visibilitychange", deactivateCursor);
+      document.removeEventListener("rdr:cursor-reset", deactivateCursor);
       document.documentElement.removeEventListener(
         "pointerleave",
         deactivateCursor,
