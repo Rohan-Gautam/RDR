@@ -1,3 +1,4 @@
+import ContactPicker from "@/components/layout/ContactPicker";
 import Script from "next/script";
 const ga = process.env.NEXT_PUBLIC_GA_ID;
 import { Tracking } from "@/lib/track";
@@ -15,6 +16,7 @@ const mono = localFont({
   variable: "--mono",
   preload: false,
 });
+export const viewport = { viewportFit: "cover" };
 export const metadata = { metadataBase: new URL(site.url) };
 export default function Root({ children }: { children: React.ReactNode }) {
   return (
@@ -25,6 +27,7 @@ export default function Root({ children }: { children: React.ReactNode }) {
         </a>
         <Chrome />
         <Tracking />
+        <ContactPicker />
         <main id="main">{children}</main>
         <footer className="dark">
           <Wordmark />

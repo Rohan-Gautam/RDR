@@ -1,4 +1,5 @@
 export const nav = {
+  "/catalog": "Catalog",
   "/services": "Services",
   "/work": "Work",
   "/about": "About",

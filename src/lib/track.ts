@@ -1,7 +1,9 @@
 "use client";
 import { useEffect } from "react";
+import { lastUpdated } from "@/content/pricing";
 import { wa } from "./whatsapp";
 export function track(event: string, props: Record<string, string> = {}) {
+  props = { ...props, pricing_version: lastUpdated };
   const w = window as Window & {
     gtag?: (...args: unknown[]) => void;
     va?: (...args: unknown[]) => void;
@@ -12,7 +14,9 @@ export function track(event: string, props: Record<string, string> = {}) {
 }
 export function selectService(s: string) {
   document
-    .querySelectorAll<HTMLAnchorElement>('a[href^="https://wa.me/"]')
+    .querySelectorAll<HTMLAnchorElement>(
+      'a[href^="https://wa.me/"]:not(dialog a)',
+    )
     .forEach((a) => (a.href = wa(s)));
 }
 export function Tracking() {
@@ -22,6 +26,8 @@ export function Tracking() {
     function click(e: MouseEvent) {
       const a = (e.target as Element)?.closest("a");
       if (!a) return;
+      if (a.hasAttribute("data-personalised"))
+        track("personalised_quote_clicked", { placement: "home" });
       if (
         a.protocol !== "tel:" &&
         a.hostname !== "wa.me" &&

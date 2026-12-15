@@ -5,28 +5,38 @@ import { site } from "@/content/site";
 import { track, selectService } from "@/lib/track";
 import { wa } from "@/lib/whatsapp";
 export default function QuoteForm({
+  summary,
   initial,
   tier,
 }: {
+  summary?: string;
   initial?: string;
   tier?: string;
 }) {
-  const [service, pick] = useState(initial || "Website"),
+  const [chosen, pick] = useState(initial || "Website"),
     [method, setMethod] = useState("WhatsApp"),
     [state, set] = useState("idle");
+  const service = summary && initial ? initial : chosen;
   const started = useRef(false);
   const plan = service === initial ? tier : undefined,
     pack = plan && (plan === "Starter" ? starters : rates)[service];
-  const choice = [plan, service].filter(Boolean).join(" ");
+  const choice = summary || [plan, service].filter(Boolean).join(" ");
   useEffect(() => {
+    if (summary) return;
     selectService(choice);
     document.querySelector("header .btn")?.setAttribute("href", "#quote");
-  }, [choice]);
+  }, [choice, summary]);
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fields = new FormData(e.currentTarget);
     fields.set(method === "Email" ? "phone" : "email", "");
-    const body = { ...Object.fromEntries(fields), service, tier: plan, method };
+    const body = {
+      ...Object.fromEntries(fields),
+      summary,
+      service,
+      tier: plan,
+      method,
+    };
     const props = { service, tier: plan || "custom", method };
     set("busy");
     track("form_submit", props);
@@ -40,6 +50,8 @@ export default function QuoteForm({
       const { state: result, reference } = await r.json();
       if (!r.ok || !["logged", "accepted"].includes(result)) throw Error();
       set(result);
+      track("server_accepted", { ...props, reference });
+      if (summary) track("catalog_enquiry_sent", { ...props, reference });
       track("enquiry_submitted", { ...props, reference });
       track(
         result === "accepted" ? "enquiry_email_accepted" : "enquiry_logged",
@@ -59,6 +71,7 @@ export default function QuoteForm({
       onInput={() => {
         if (!started.current) {
           started.current = true;
+          if (summary) track("catalog_enquiry_started", { service });
           track("form_start", { service });
         }
       }}
@@ -66,14 +79,18 @@ export default function QuoteForm({
       {!done && (
         <fieldset disabled={state === "busy"}>
           <legend>Request a quote</legend>
-          <label>
-            What do you need?
-            <select value={service} onChange={(e) => pick(e.target.value)}>
-              {choices.map((x) => (
-                <option key={x}>{x}</option>
-              ))}
-            </select>
-          </label>
+          {summary ? (
+            <p style={{ whiteSpace: "pre-line" }}>{summary}</p>
+          ) : (
+            <label>
+              What do you need?
+              <select value={service} onChange={(e) => pick(e.target.value)}>
+                {choices.map((x) => (
+                  <option key={x}>{x}</option>
+                ))}
+              </select>
+            </label>
+          )}
           {pack && (
             <p className="terms">
               {plan} · From {inr(pack[0])}. {pack[1]} {exclusions}

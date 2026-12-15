@@ -1,5 +1,5 @@
 import "server-only";
-import { site } from "./site";
+import { contacts } from "./pricing";
 type Member = {
   name: string;
   title: string;
@@ -33,23 +33,19 @@ export const team: Member[] = [
     showPhone: false,
   },
   {
-    name: site.primary,
-    title: "Co-founder",
-    role: "Security, Client Success and Strategy",
+    ...contacts[0],
     shortBio: "I handle your first call, plan the project and review security.",
     photo: "/team/rahul.png",
     linkedin: "https://www.linkedin.com/in/rahul-teotia-223a15251",
-    phone: site.phone,
+
     showPhone: true,
   },
   {
-    name: "Ayush Raj",
-    title: "Management Head",
-    role: "Security, Client Success and Strategy",
+    ...contacts[1],
     shortBio: "I help clients plan their projects with security in mind.",
     photo: null,
     linkedin: "https://www.linkedin.com/in/ayush-raj-21sce1011010/",
-    phone: "",
-    showPhone: false,
+
+    showPhone: true,
   },
 ];

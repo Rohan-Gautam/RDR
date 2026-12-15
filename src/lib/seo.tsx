@@ -5,6 +5,7 @@ import { services } from "@/content/services";
 import { team } from "@/content/team";
 export const routes: Record<string, string[]> = {
   "/": ["Websites and business software", sub],
+  "/catalog": ["Service catalog","Build a project estimate in rupees."],
   "/services": [
     "Services",
     "Website development, e-commerce, custom software, security and automation across India.",

@@ -1,4 +1,4 @@
-import { starters, inr } from "@/content/services";
+import { contacts, starters, inr } from "@/content/services";
 import { headlines, sub } from "@/content/copy";
 import { projects } from "@/content/projects";
 import Image from "next/image";
@@ -31,7 +31,13 @@ export default function Hero() {
           </a>
         </div>
         <div className="personal">
-          Talk directly to {site.primary} · <a href={site.tel}>{site.phone}</a>
+          {contacts.map((c) => (
+            <div key={c.name}>
+              <a href={c.tel}>
+                {c.name} · {c.phone}
+              </a>
+            </div>
+          ))}
         </div>
         <div className="projectPeek">
           {projects.map((p) => (

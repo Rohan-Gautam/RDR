@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useState, useRef } from "react";
+import { contacts } from "@/content/pricing";
+import CatalogMenu from "./CatalogMenu";
 import Wordmark from "../brand/Wordmark";
 import { site } from "@/content/site";
 import { nav } from "@/content/copy";
@@ -7,7 +9,11 @@ import { wa } from "@/lib/whatsapp";
 export function Actions() {
   return (
     <div className="links">
-      <a href={site.tel}>{site.phone}</a>
+      {contacts.map((c) => (
+        <a key={c.name} href={c.tel}>
+          {c.name} · {c.phone}
+        </a>
+      ))}
       {site.email && <a href={"mailto:" + site.email}>{site.email}</a>}
       {site.address.show && <address>{site.address.display}</address>}
     </div>
@@ -58,7 +64,10 @@ export function Chrome() {
     q.addEventListener("change", deactivateCursor);
     return () => {
       document.removeEventListener("pointermove", move);
-      document.documentElement.removeEventListener("pointerleave", deactivateCursor);
+      document.documentElement.removeEventListener(
+        "pointerleave",
+        deactivateCursor,
+      );
       window.removeEventListener("blur", deactivateCursor);
       q.removeEventListener("change", deactivateCursor);
       deactivateCursor();
@@ -79,14 +88,20 @@ export function Chrome() {
         <nav
           ref={navigation}
           id="navigation"
-          onClick={() => toggle(false)}
+          onClick={(e) => {
+            if ((e.target as Element).closest("a")) toggle(false);
+          }}
           className={open ? "open" : ""}
         >
-          {Object.entries(nav).map(([url, n]) => (
-            <a key={url} href={url}>
-              {n}
-            </a>
-          ))}
+          {Object.entries(nav).map(([url, n]) =>
+            url === "/catalog" ? (
+              <CatalogMenu key={url} label={n} />
+            ) : (
+              <a key={url} href={url}>
+                {n}
+              </a>
+            ),
+          )}
         </nav>
         <a className="btn" href="/contact#quote">
           Get a free quote ↗
@@ -103,7 +118,9 @@ export function Chrome() {
         </button>
       </header>
       <aside className="bar">
-        <a href={site.tel}>Call</a>
+        <a data-call href={site.tel}>
+          Call
+        </a>
         <a href={wa()}>WhatsApp ↗</a>
         <a href="/contact#quote">Quote</a>
       </aside>

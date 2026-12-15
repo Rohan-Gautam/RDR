@@ -36,11 +36,7 @@ export default async function Page({
             Choose how we should reply. We’ll discuss pages, timing and cost
             before you decide.
           </p>
-          <p>
-            {site.primary}
-            <br />
-            Client Success & Strategy
-          </p>
+
           <Actions />
           <a
             className="btn mt-5 mb-10"

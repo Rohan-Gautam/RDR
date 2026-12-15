@@ -1,6 +1,15 @@
 "use client";
 import { useState, useEffect } from "react";
-import { services, starters, rates, inr, exclusions } from "@/content/services";
+import {
+  services,
+  catalog,
+  estimate,
+  requestText,
+  starters,
+  rates,
+  inr,
+  exclusions,
+} from "@/content/services";
 import { wa } from "@/lib/whatsapp";
 import { track } from "@/lib/track";
 function syncLinks(choice: string) {
@@ -17,13 +26,20 @@ export default function Estimate() {
   const tier = full ? "Expanded" : "Starter";
   const [selected, setSelected] = useState(false);
   const href = "/contact?" + new URLSearchParams({ service, tier });
+  const group = catalog.find((c) => c.service === service);
+  const choice = group
+    ? estimate(group, {}, full ? "Standard" : "Basic").summary
+    : tier + " " + service;
   useEffect(() => {
-    syncLinks(tier + " " + service);
+    syncLinks(choice);
+    document
+      .querySelector("a[data-personalised]")
+      ?.setAttribute("href", wa(choice + "\n" + requestText));
     if (selected)
       document
         .querySelectorAll<HTMLAnchorElement>("header .btn,.bar a:last-child")
         .forEach((a) => (a.href = href + "#quote"));
-  }, [tier, service, selected, href]);
+  }, [choice, selected, href]);
   return (
     <div id="estimate" className="estimate col-span-5">
       <div className="ticket dark">
@@ -77,7 +93,7 @@ export default function Estimate() {
           <a className="btn" href={href + "#quote"}>
             Get my free quote ↗
           </a>
-          <a href={wa(tier + " " + service)}>WhatsApp ↗</a>
+          <a href={wa(choice)}>WhatsApp ↗</a>
         </div>
       </div>
     </div>

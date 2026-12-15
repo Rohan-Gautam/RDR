@@ -1,0 +1,340 @@
+body:has(.catalog) .bar,
+.catalog [hidden],
+.catalog:has(form:focus-within) .catalog-bar {
+  display: none;
+}
+
+html:has(.catalog) {
+  scroll-padding: 95px 0 var(--catalog-space, 150px);
+}
+body:has(.catalog) footer {
+  padding-bottom: calc(54px + var(--catalog-space, 150px));
+}
+.catalog {
+  min-height: calc(100dvh - 68px);
+  padding: 24px var(--pad) 0;
+  display: flex;
+  flex-direction: column;
+  border-bottom: 0;
+  font-size: 18px;
+  line-height: 1.35;
+}
+.catalog > :is(.wizardTop, progress, .stage, #receipt) {
+  width: 100%;
+  max-width: calc(1280px - 2 * var(--pad));
+  margin-inline: auto;
+}
+.catalog > .stage,
+.catalog #receipt {
+  padding-bottom: 20px;
+}
+.catalog :is(button, summary, select) {
+  min-height: 48px;
+}
+.catalog :is(p, summary) {
+  font-size: 18px;
+  line-height: 1.4;
+  margin: 8px 0;
+}
+.catalog h1 {
+  font-size: clamp(36px, 5vw, 76px);
+  margin: 20px 0;
+  outline: none;
+}
+.wizardTop,
+.catalog .entry,
+.featureGroups button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.wizardTop button,
+.catalog summary {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.catalog progress {
+  display: block;
+  appearance: none;
+  border: none;
+  width: 100%;
+  height: 4px;
+  background: var(--line);
+  accent-color: var(--signal);
+}
+.catalog progress::-webkit-progress-bar {
+  background: transparent;
+}
+.catalog progress::-webkit-progress-value {
+  background: var(--signal);
+}
+.catalog .chosen {
+  margin-bottom: 18px;
+}
+.catalog .choices,
+.catalog .plans {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.catalog .plans {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+}
+.catalog .choices button,
+.catalog .plans article {
+  border: 1px solid #726d61;
+  border-radius: 5px;
+  padding: 18px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.catalog .choices button {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: space-between;
+}
+.catalog .choices b {
+  display: block;
+  margin-top: 6px;
+}
+.catalog .plans article:has([aria-pressed="true"]) {
+  border: 2px solid var(--ink);
+  box-shadow: inset 5px 0 var(--signal);
+}
+.catalog .plans button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px;
+  flex-wrap: wrap;
+  border-radius: 3px;
+}
+.catalog .plans article {
+  position: relative;
+}
+.catalog .plans article > button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+.catalog .plans article > details > summary {
+  position: relative;
+  z-index: 1;
+}
+.catalog .plans button span {
+  margin-left: auto;
+}
+.catalog .plans ul {
+  list-style: disc;
+  padding-left: 22px;
+  margin-top: 10px;
+}
+.catalog details {
+  padding: 0;
+  border: 0;
+}
+.catalog summary {
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: normal;
+  margin: 0;
+}
+.catalog .plans img {
+  max-width: 100%;
+  height: auto;
+}
+.featureGroups,
+#receipt {
+  max-width: 850px;
+}
+.featureGroups button {
+  border-top: 1px solid var(--line);
+  width: 100%;
+  text-align: left;
+  padding: 12px 0;
+}
+.featureGroups button span:first-of-type {
+  margin-right: auto;
+  font-weight: 600;
+}
+.featureGroups svg,
+.plans svg {
+  width: 32px;
+  flex: none;
+}
+.featureGroups button span:last-of-type {
+  white-space: nowrap;
+}
+.feature label {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 0;
+  margin: 0;
+  min-height: 48px;
+}
+.feature input[type="checkbox"] {
+  appearance: auto;
+  accent-color: var(--ink);
+  width: 25px;
+  height: 25px;
+  flex: none;
+  margin: 0;
+  padding: 0;
+}
+.feature em {
+  display: block;
+  color: inherit;
+}
+.feature select {
+  border: 1px solid;
+  padding: 8px;
+}
+.catalog .entry {
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+.catalog .entry b {
+  white-space: nowrap;
+}
+.catalog-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 12px var(--pad) max(12px, env(safe-area-inset-bottom));
+  z-index: 9;
+}
+.catalog-bar .outlineBtn {
+  padding: 10px 16px;
+}
+.catalog-bar .btn {
+  min-width: 140px;
+  min-height: 48px;
+}
+.catalog .guide button {
+  padding: 12px 18px;
+}
+@media (max-width: 900px) {
+  .catalog {
+    padding-block: 8px 0;
+  }
+  .catalog h1 {
+    margin: 14px 0;
+  }
+  .catalog .choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .catalog .choices button {
+    padding: 8px;
+    gap: 4px;
+    line-height: 1.15;
+  }
+  .catalog .choices svg {
+    width: 30px;
+    height: 30px;
+  }
+  .catalog .plans {
+    grid-template-columns: 100%;
+    gap: 8px;
+  }
+  .catalog .plans article {
+    padding: 4px 8px;
+  }
+  .catalog .plans ul {
+    margin-top: 4px;
+    line-height: 1.2;
+  }
+  .catalog .plans button {
+    gap: 6px;
+  }
+  .catalog-bar {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4px 10px;
+    text-align: center;
+    padding: 6px 12px max(8px, env(safe-area-inset-bottom));
+  }
+  .catalog-bar div span {
+    display: block;
+    text-align: left;
+  }
+  .catalog-bar:not(:has(button:first-of-type:not(.outlineBtn))) div {
+    grid-column: 1/-1;
+    display: flex;
+    justify-content: space-between;
+  }
+  .catalog-bar button:first-of-type:not(.outlineBtn) {
+    text-decoration: underline;
+  }
+  .catalog-bar .btn {
+    padding: 10px;
+    grid-column: auto;
+  }
+  .catalog-bar:not(:has(.outlineBtn)) .btn {
+    grid-column: 1/-1;
+  }
+  .catalog-bar:has(#catalog-send:not([hidden])) {
+    grid-template-columns: auto 1fr;
+  }
+  .catalog-bar #catalog-send:not([hidden]) {
+    grid-column: 2;
+  }
+  #receipt form {
+    padding: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .catalog .stage {
+    animation: wizardIn 0.18s ease-out;
+  }
+  @keyframes wizardIn {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+}
+
+.catalog .quoteNote {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin-bottom: 8px;
+}
+.catalog .math {
+  display: block;
+}
+.catalog .entry span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.catalog .catalog-bar .quoteNote {
+  margin: 0;
+  justify-content: center;
+}
+@media (max-width: 900px) {
+  .catalog-bar .quoteNote {
+    grid-column: 1/-1;
+  }
+  .catalog .choices button {
+    padding-block: 6px;
+  }
+  .catalog .choices svg {
+    height: 26px;
+  }
+  .catalog h1 {
+    margin: 10px 0;
+  }
+}

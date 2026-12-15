@@ -9,6 +9,8 @@ import {
   services,
   rates,
   inr,
+  nudgeText,
+  requestText,
   starters,
   exclusions,
 } from "@/content/services";
@@ -257,7 +259,9 @@ export function Team({ about = false }) {
                   <b className="bg-black text-white px-2 py-1">in</b>
                 </a>
               )}
-              {m.showPhone && <a href={site.tel}>{m.phone}</a>}
+              {m.showPhone && (
+                <a href={"tel:" + m.phone.replace(/ /g, "")}>{m.phone}</a>
+              )}
             </div>
           </div>
         ))}
@@ -293,7 +297,7 @@ export function Faq() {
     </section>
   );
 }
-export function Final() {
+export function Final({ home = false }: { home?: boolean } = {}) {
   return (
     <section className="dark final">
       <small>
@@ -319,6 +323,13 @@ export function Final() {
           </a>
         ))}
       </div>
+      {home && nudgeText("home") && (
+        <p>
+          <a className="chat" data-personalised href={wa(requestText)}>
+            {nudgeText("home")}
+          </a>
+        </p>
+      )}
       <a className="btn mt-8" href={wa()}>
         Chat on WhatsApp ↗
       </a>

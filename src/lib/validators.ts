@@ -8,6 +8,7 @@ export const schema = z
     name: z.string().trim().min(1).max(80),
     phone: z.string().max(24),
     email: z.string().max(180),
+    summary: z.string().max(3000).optional(),
     note: z.string().max(1200),
     website: z.string().max(0),
   })

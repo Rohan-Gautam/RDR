@@ -23,7 +23,7 @@ export default function Home() {
       <Team />
       <Quotes />
       <Faq />
-      <Final />
+      <Final home />
     </>
   );
 }

@@ -1,10 +1,18 @@
 "use client";
 import { useState } from "react";
-import { services, starters, offer, inr, exclusions } from "@/content/services";
+import {
+  services,
+  starters,
+  offer,
+  offerActive,
+  inr,
+  exclusions,
+} from "@/content/services";
 import { wa } from "@/lib/whatsapp";
 import { track } from "@/lib/track";
 export function Bundle() {
   const [other, pick] = useState("Security check");
+  if (!offerActive()) return null;
   const base = starters.Website[0],
     extra = starters[other][0];
   const total = base + extra,
@@ -13,7 +21,7 @@ export function Bundle() {
     <aside className="bundle">
       <small>Starter bundle</small>
       <h3>{offer.title}</h3>
-      <p>{offer.terms}</p>
+      <p>{offer.terms.replace("{percent}", String(offer.discount))}</p>
       <label>
         Pair a one-page website with
         <select
