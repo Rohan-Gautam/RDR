@@ -34,23 +34,23 @@ export const choices = [...services.map((s) => s[2]), "Not sure"];
 
 export const starters: Record<string, [number, string]> = {
   Website: [
-    4999,
+    2500,
     "One mobile-friendly page with your text, photos, phone and WhatsApp. Forms and extra pages cost more.",
   ],
   "Online store": [
-    9999,
+    6000,
     "Up to 10 products with WhatsApp orders. Checkout, stock and tracking cost extra.",
   ],
   "Software/dashboard": [
-    14999,
+    8500,
     "One read-only dashboard from your CSV. Login, editing and live data cost extra.",
   ],
   "Security check": [
-    2499,
+    1500,
     "HTTPS and header report for one site. Fixes and retesting cost extra.",
   ],
   "AI automation": [
-    7499,
+    4500,
     "Draft replies for one enquiry type. You approve each draft. Integrations cost extra.",
   ],
 };
@@ -58,23 +58,23 @@ export const exclusions =
   "Domain, hosting, paid tools, transaction fees and applicable taxes are extra.";
 export const rates: Record<string, [number, string]> = {
   Website: [
-    15000,
+    9500,
     "Up to five pages, a contact form and WhatsApp. Extra pages cost more.",
   ],
   "Online store": [
-    45000,
+    25000,
     "Up to 20 products, one payment gateway and order tracking.",
   ],
   "Software/dashboard": [
-    65000,
+    32000,
     "One internal dashboard with sign-in, one data source and a report.",
   ],
   "Security check": [
-    5000,
+    3500,
     "One website review covering HTTPS, headers and access settings. Fixes quoted separately.",
   ],
   "AI automation": [
-    20000,
+    12000,
     "Alternative scope: one FAQ assistant using your supplied answers on one website. Email workflows quoted separately.",
   ],
 };

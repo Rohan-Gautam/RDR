@@ -42,4 +42,14 @@ export const team: Member[] = [
     phone: site.phone,
     showPhone: true,
   },
+  {
+    name: "Ayush Raj",
+    title: "Management Head",
+    role: "Security, Client Success and Strategy",
+    shortBio: "I help clients plan their projects with security in mind.",
+    photo: null,
+    linkedin: "https://www.linkedin.com/in/ayush-raj-21sce1011010/",
+    phone: "",
+    showPhone: false,
+  },
 ];

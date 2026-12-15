@@ -217,7 +217,7 @@ export function Team({ about = false }) {
       <small>
         <i /> Your project team
       </small>
-      <h2>Meet the founders.</h2>
+      <h2>Meet the team.</h2>
       <div className="people">
         {team.map((m) => (
           <div key={m.name}>
@@ -241,8 +241,8 @@ export function Team({ about = false }) {
             )}
             <small>{m.title}</small>
             <h3>{m.name}</h3>
-            <strong>{m.role}</strong>
-            <p>{m.shortBio}</p>
+            {m.role && <strong>{m.role}</strong>}
+            {m.shortBio && <p>{m.shortBio}</p>}
             <div className="links">
               <a className="outlineBtn" href={m.showPhone ? wa() : "/contact"}>
                 {m.showPhone ? "WhatsApp" : "Contact"} ↗

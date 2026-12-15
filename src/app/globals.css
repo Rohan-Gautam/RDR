@@ -1111,6 +1111,10 @@ body:has(.hero):not(.past) .bar {
   border-top: 1px solid var(--line);
   padding-top: 24px;
 }
+.people .initial {
+  font-size: 36px;
+}
+.people .initial,
 .people img.portrait {
   width: 96px;
   height: 96px;
